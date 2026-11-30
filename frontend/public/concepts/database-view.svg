@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Database View</title>
+  <desc id="desc">The active_users view stores a SELECT that chooses id and name from users where active is true. When queried, it returns Ada’s selected fields and skips inactive Bo.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <g fill="#e6edf3">
+    <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+    <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="64" y="99" font-size="36" font-weight="700">Database View</text>
+    <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="65" y="174" font-size="23" fill="#58a6ff" font-weight="700">Base table · users</text>
+    <text x="375" y="174" font-size="23" fill="#e3b341" font-weight="700">Saved view definition</text>
+    <text x="712" y="174" font-size="23" fill="#3fb950" font-weight="700">View result</text>
+    <rect x="65" y="203" width="236" height="174" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="366" y="203" width="274" height="174" rx="13" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+    <rect x="708" y="203" width="185" height="174" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <path d="M78 255L290 255" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M721 255L882 255" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="85" y="240" font-size="19" fill="#a9b6c2" class="mono">id</text>
+    <text x="135" y="240" font-size="19" fill="#a9b6c2" class="mono">name</text>
+    <text x="208" y="240" font-size="19" fill="#a9b6c2" class="mono">active</text>
+    <text x="85" y="294" font-size="19" fill="#3fb950" class="mono">7</text>
+    <text x="135" y="294" font-size="19" fill="#3fb950" class="mono">Ada</text>
+    <text x="208" y="294" font-size="19" fill="#3fb950" class="mono">true</text>
+    <text x="85" y="341" font-size="19" class="mono">8</text>
+    <text x="135" y="341" font-size="19" class="mono">Bo</text>
+    <text x="208" y="341" font-size="19" class="mono">false</text>
+    <text x="387" y="239" font-size="19" fill="#e3b341" class="mono" font-weight="700">active_users</text>
+    <text x="387" y="279" font-size="19" class="mono">SELECT id, name</text>
+    <text x="387" y="313" font-size="19" class="mono">FROM users</text>
+    <text x="387" y="347" font-size="19" class="mono">WHERE active = true</text>
+    <text x="728" y="240" font-size="19" fill="#a9b6c2" class="mono">id</text>
+    <text x="778" y="240" font-size="19" fill="#a9b6c2" class="mono">name</text>
+    <text x="728" y="294" font-size="19" fill="#3fb950" class="mono">7</text>
+    <text x="778" y="294" font-size="19" fill="#3fb950" class="mono">Ada</text>
+    <path d="M301 290L358 290" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <path d="M640 290L700 290" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-2)"/>
+    <text x="65" y="447" font-size="24" fill="#3fb950" class="mono">SELECT * FROM active_users</text>
+  </g>
+</svg>

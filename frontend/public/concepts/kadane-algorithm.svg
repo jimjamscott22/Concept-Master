@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Kadane’s Algorithm</title>
+  <desc id="desc">For the values minus 2, 4, minus 1, 2, minus 5, the best sums ending at each index are minus 2, 4, 3, 5, and 0. The run restarts at 4, then extends through minus 1 and 2 to reach a maximum of 5.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+  </defs>
+  <g fill="#e6edf3">
+    <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+    <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="64" y="99" font-size="36" font-weight="700">Kadane’s Algorithm</text>
+    <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="174" font-size="23" class="mono">Ending here = max(value, previous sum + value)</text>
+    <text x="65" y="239" font-size="23" font-weight="700">Value</text>
+    <rect x="279" y="205" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="331.5" y="240" font-size="24" text-anchor="middle" class="mono" font-weight="700">−2</text>
+    <rect x="401" y="205" width="105" height="52" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="453.5" y="240" font-size="24" fill="#3fb950" text-anchor="middle" class="mono" font-weight="700">4</text>
+    <rect x="523" y="205" width="105" height="52" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="575.5" y="240" font-size="24" fill="#3fb950" text-anchor="middle" class="mono" font-weight="700">−1</text>
+    <rect x="645" y="205" width="105" height="52" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="697.5" y="240" font-size="24" fill="#3fb950" text-anchor="middle" class="mono" font-weight="700">2</text>
+    <rect x="767" y="205" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="819.5" y="240" font-size="24" text-anchor="middle" class="mono" font-weight="700">−5</text>
+    <text x="65" y="318" font-size="23" font-weight="700">Ending here</text>
+    <rect x="279" y="284" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="331.5" y="319" font-size="24" text-anchor="middle" class="mono" font-weight="700">−2</text>
+    <rect x="401" y="284" width="105" height="52" rx="8" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="453.5" y="319" font-size="24" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">4</text>
+    <rect x="523" y="284" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="575.5" y="319" font-size="24" text-anchor="middle" class="mono" font-weight="700">3</text>
+    <rect x="645" y="284" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="697.5" y="319" font-size="24" text-anchor="middle" class="mono" font-weight="700">5</text>
+    <rect x="767" y="284" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="819.5" y="319" font-size="24" text-anchor="middle" class="mono" font-weight="700">0</text>
+    <text x="65" y="397" font-size="23" font-weight="700">Best so far</text>
+    <rect x="279" y="363" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="331.5" y="398" font-size="24" text-anchor="middle" class="mono" font-weight="700">−2</text>
+    <rect x="401" y="363" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="453.5" y="398" font-size="24" text-anchor="middle" class="mono" font-weight="700">4</text>
+    <rect x="523" y="363" width="105" height="52" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="575.5" y="398" font-size="24" text-anchor="middle" class="mono" font-weight="700">4</text>
+    <rect x="645" y="363" width="105" height="52" rx="8" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+    <text x="697.5" y="398" font-size="24" fill="#e3b341" text-anchor="middle" class="mono" font-weight="700">5</text>
+    <rect x="767" y="363" width="105" height="52" rx="8" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+    <text x="819.5" y="398" font-size="24" fill="#e3b341" text-anchor="middle" class="mono" font-weight="700">5</text>
+    <text x="64" y="465" font-size="22" fill="#3fb950">Restart at 4. Extend through −1 and 2 to reach the maximum of 5.</text>
+  </g>
+</svg>

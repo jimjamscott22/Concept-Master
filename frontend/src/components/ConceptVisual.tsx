@@ -34,10 +34,20 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram showing indexed array slots and constant-time access by index.",
     caption: "Visual: contiguous indexed slots with direct O(1) lookup.",
   },
+  arraylist: {
+    src: "/concepts/arraylist.svg",
+    alt: "A Java ArrayList with four items fills its backing array. Appending a fifth item allocates a larger array, copies A through D into the same indices, and writes E after them.",
+    caption: "Visual: ArrayList keeps indexed elements in a backing array and grows that array when capacity runs out.",
+  },
   "asynchronous-programming": {
     src: "/concepts/asynchronous-programming.svg",
     alt: "Diagram showing an asynchronous task starting I/O, continuing other work, and resuming after completion.",
     caption: "Visual: asynchronous code keeps making progress while I/O is waiting, then resumes when the result is ready.",
+  },
+  "atomic-operation": {
+    src: "/concepts/atomic-operation.svg",
+    alt: "The shared counter begins at zero. Thread A’s atomic increment takes it to one, and thread B’s atomic increment takes it to two. Each update is shown as a single step with no observable partial result.",
+    caption: "Visual: Two atomic increments both count. Each appears to other threads as a single indivisible update.",
   },
   authentication: {
     src: "/concepts/authentication.svg",
@@ -73,6 +83,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     src: "/concepts/breadth-first-search.svg",
     alt: "Breadth-first search traversal diagram with level-order visits and a queue.",
     caption: "Visual: BFS explores one level at a time using a queue.",
+  },
+  "builder-pattern": {
+    src: "/concepts/builder-pattern.svg",
+    alt: "A RequestBuilder sets the method and URL, optionally adds a header, and then builds the Request.",
+    caption: "Visual: A builder collects the required and optional settings step by step before creating the product.",
   },
   "canary-deployment": {
     src: "/concepts/canary-deployment.svg",
@@ -119,6 +134,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram showing a web page request checked by a Content Security Policy before trusted or blocked scripts load.",
     caption: "Visual: CSP restricts which sources a browser may load or execute.",
   },
+  "context-manager": {
+    src: "/concepts/context-manager.svg",
+    alt: "After open creates the file object, Python calls its enter method, binds the returned file, and runs the with block. Both normal completion and an exception go through exit logic, which closes the file.",
+    caption: "Visual: After a successful entry, Python runs the context manager’s cleanup when the with block exits.",
+  },
   "context-switch": {
     src: "/concepts/context-switch.svg",
     alt: "On one CPU core, thread A runs until a timer interrupt. The kernel saves A’s registers, program counter and stack pointer, loads the saved state for thread B, and resumes B.",
@@ -149,15 +169,30 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram contrasting a forged cross-site request carrying a session cookie with a legitimate request that also supplies a CSRF token.",
     caption: "Visual: CSRF tokens let a server reject forged cookie-bearing requests from another site.",
   },
+  "database-view": {
+    src: "/concepts/database-view.svg",
+    alt: "The active_users view stores a SELECT that chooses id and name from users where active is true. When queried, it returns Ada’s selected fields and skips inactive Bo.",
+    caption: "Visual: A standard view exposes the result of a saved query over its underlying tables.",
+  },
   deadlock: {
     src: "/concepts/deadlock.svg",
     alt: "Diagram showing two threads stuck waiting on each other's locks.",
     caption: "Visual: circular waiting between threads and locks causes progress to stop.",
   },
+  "dependency-injection": {
+    src: "/concepts/dependency-injection.svg",
+    alt: "App setup supplies an SMTP mailer to a NotificationService constructor. Test setup can supply a fake mailer to the same constructor. The service calls send through the Mailer interface.",
+    caption: "Visual: Constructor injection lets app setup and test setup supply different implementations of the same dependency.",
+  },
   "depth-first-search": {
     src: "/concepts/depth-first-search.svg",
     alt: "Depth-first search diagram showing one branch explored deeply before backtracking.",
     caption: "Visual: DFS dives down a branch first, then backtracks to remaining paths.",
+  },
+  deque: {
+    src: "/concepts/deque.svg",
+    alt: "A deque holds A, B, and C. At the left, appendleft inserts before A and popleft removes A. At the right, append inserts after C and pop removes C.",
+    caption: "Visual: Both ends support insertion and removal, so one deque can serve as a queue or a stack.",
   },
   "dijkstra-algorithm": {
     src: "/concepts/dijkstra-algorithm.svg",
@@ -184,6 +219,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram showing dynamic programming reusing cached subproblem results.",
     caption: "Visual: cache overlapping subproblems instead of recomputing them.",
   },
+  embeddings: {
+    src: "/concepts/embeddings.svg",
+    alt: "An embedding model maps a search query and two documents to numeric vectors. A two-dimensional illustration places the query “Reset my password” close to “Change your login password” and farther from “Parcel tracking.”",
+    caption: "Visual: A similarity search ranks stored vectors against the query vector to find related content.",
+  },
   encapsulation: {
     src: "/concepts/encapsulation.svg",
     alt: "Diagram showing object state protected behind methods in a class.",
@@ -208,6 +248,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     src: "/concepts/feature-flag.svg",
     alt: "The deployed checkout has both tax engines. A tax_engine flag that is off selects the legacy engine. Turning it on selects the new engine with the same deployed code.",
     caption: "Visual: A runtime flag can release or disable a feature without redeploying the application.",
+  },
+  "file-descriptor": {
+    src: "/concepts/file-descriptor.svg",
+    alt: "A process passes descriptor 3 to read. The kernel uses the index to find the open file in that process’s descriptor table. Entries 0, 1, and 2 are standard input, output, and error.",
+    caption: "Visual: A file descriptor is a per-process table index that lets system calls refer to an open resource.",
   },
   "foreign-key": {
     src: "/concepts/foreign-key.svg",
@@ -279,6 +324,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Graph diagram showing nodes connected by edges.",
     caption: "Visual: graphs model entities as vertices and relationships as edges.",
   },
+  graphql: {
+    src: "/concepts/graphql.svg",
+    alt: "A client requests a book’s title and the name of its author. The server validates the selection against the schema, resolves those fields, and returns nested JSON that mirrors the query.",
+    caption: "Visual: A GraphQL query selects fields and nested relationships, and the response follows that shape.",
+  },
   "group-by": {
     src: "/concepts/group-by.svg",
     alt: "Orders with totals 20 and 15 for user 7 form one group and sum to 35. The order for user 8 forms its own group and sums to 10.",
@@ -293,6 +343,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     src: "/concepts/heap.svg",
     alt: "Min-heap tree diagram showing the smallest value at the root.",
     caption: "Visual: heap ordering keeps the highest-priority value near the top.",
+  },
+  "human-in-the-loop": {
+    src: "/concepts/human-in-the-loop.svg",
+    alt: "A system proposes a release. A person reviews it and chooses to approve and run it, request edits and review again, or reject and stop it.",
+    caption: "Visual: A human decision can gate a consequential action while the system prepares the proposal.",
   },
   idempotency: {
     src: "/concepts/idempotency.svg",
@@ -338,6 +393,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     src: "/concepts/interrupt.svg",
     alt: "Diagram showing the CPU pausing a running program to enter an interrupt service routine after a device IRQ, then resuming.",
     caption: "Visual: a device IRQ detours the CPU into an ISR, then execution resumes where it left off.",
+  },
+  "kadane-algorithm": {
+    src: "/concepts/kadane-algorithm.svg",
+    alt: "For the values minus 2, 4, minus 1, 2, minus 5, the best sums ending at each index are minus 2, 4, 3, 5, and 0. The run restarts at 4, then extends through minus 1 and 2 to reach a maximum of 5.",
+    caption: "Visual: At each value, compare starting a new subarray with extending the current one, and track the best sum seen.",
   },
   "kernel-vs-user-mode": {
     src: "/concepts/kernel-vs-user-mode.svg",
@@ -489,6 +549,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram showing a function calling itself on smaller inputs until a base case is reached.",
     caption: "Visual: recursion solves a problem by reducing it until a base case stops the calls.",
   },
+  "reference-counting": {
+    src: "/concepts/reference-counting.svg",
+    alt: "Names a and b initially refer to one object, so its count is two. Deleting b drops the count to one. Deleting a drops it to zero, so the object is reclaimed.",
+    caption: "Visual: A reference-counted object can be reclaimed when its last strong reference is removed.",
+  },
   "retrieval-augmented-generation": {
     src: "/concepts/retrieval-augmented-generation.svg",
     alt: "At question time a retriever looks up relevant passages in the document index. The question and the retrieved passages are given to the language model, which generates an answer.",
@@ -604,10 +669,20 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Prefix tree diagram showing shared character paths for several words and terminal word markers.",
     caption: "Visual: a trie stores words by sharing their common character prefixes.",
   },
+  "two-pointer": {
+    src: "/concepts/two-pointer.svg",
+    alt: "To find a pair summing to 9 in the sorted array 1, 3, 4, 6, 11, first move the right pointer left because 1 plus 11 is too large. Then move the left pointer right because 1 plus 6 is too small. The pointers meet the target at 3 plus 6.",
+    caption: "Visual: For a sorted pair-sum search, move the right pointer on a high sum and the left pointer on a low sum.",
+  },
   udp: {
     src: "/concepts/udp.svg",
     alt: "Diagram showing UDP datagrams sent without delivery guarantees.",
     caption: "Visual: UDP favors speed by sending datagrams without built-in reliability.",
+  },
+  "union-sql": {
+    src: "/concepts/union-sql.svg",
+    alt: "One query returns Ada and Bo, and another returns Bo and Cy. UNION returns Ada, Bo, and Cy once each. UNION ALL returns both occurrences of Bo.",
+    caption: "Visual: UNION removes duplicate rows from the combined results, while UNION ALL preserves them.",
   },
   "virtual-memory": {
     src: "/concepts/virtual-memory.svg",

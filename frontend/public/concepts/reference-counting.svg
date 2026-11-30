@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Reference Counting</title>
+  <desc id="desc">Names a and b initially refer to one object, so its count is two. Deleting b drops the count to one. Deleting a drops it to zero, so the object is reclaimed.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e3b341"/></marker>
+    <marker id="arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <g fill="#e6edf3">
+    <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+    <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="64" y="99" font-size="36" font-weight="700">Reference Counting</text>
+    <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="66" y="172" width="252" height="232" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="192" y="209" font-size="23" fill="#58a6ff" text-anchor="middle" font-weight="700">Two references</text>
+    <circle cx="142" cy="252" r="17" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="142" y="259" font-size="20" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">a</text>
+    <path d="M142 271V305" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <circle cx="242" cy="252" r="17" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="242" y="259" font-size="20" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">b</text>
+    <path d="M242 271V305" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <rect x="106" y="312" width="172" height="62" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="192.0" y="338.0" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Object</text>
+    <text x="192.0" y="366.0" font-size="18" text-anchor="middle">count = 2</text>
+    <rect x="354" y="172" width="252" height="232" rx="13" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+    <text x="480" y="209" font-size="23" fill="#e3b341" text-anchor="middle" font-weight="700">Delete b</text>
+    <circle cx="480" cy="252" r="17" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="480" y="259" font-size="20" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">a</text>
+    <path d="M480 271V305" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <rect x="394" y="312" width="172" height="62" rx="13" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+    <text x="480.0" y="338.0" font-size="22" fill="#e3b341" text-anchor="middle" font-weight="700">Object</text>
+    <text x="480.0" y="366.0" font-size="18" text-anchor="middle">count = 1</text>
+    <rect x="642" y="172" width="252" height="232" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="768" y="209" font-size="23" fill="#3fb950" text-anchor="middle" font-weight="700">Delete a</text>
+    <text x="768" y="275" font-size="24" fill="#3fb950" text-anchor="middle" class="mono">count = 0</text>
+    <rect x="669" y="312" width="198" height="62" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="768.0" y="351.0" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">Reclaimed</text>
+    <path d="M318 288L346 288" fill="none" stroke="#e3b341" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-2)"/>
+    <path d="M606 288L634 288" fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-3)"/>
+    <text x="66" y="458" font-size="22" fill="#a9b6c2">Unreachable cycles can keep their counts above zero.</text>
+  </g>
+</svg>

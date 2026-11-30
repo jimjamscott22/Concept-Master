@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Atomic Operation</title>
+  <desc id="desc">The shared counter begins at zero. Thread A’s atomic increment takes it to one, and thread B’s atomic increment takes it to two. Each update is shown as a single step with no observable partial result.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e3b341"/></marker>
+    <marker id="arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <g fill="#e6edf3">
+    <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+    <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="64" y="99" font-size="36" font-weight="700">Atomic Operation</text>
+    <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="65" y="170" font-size="23" font-weight="700">One possible order for two concurrent increments</text>
+    <rect x="65" y="269" width="134" height="79" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="132.0" y="303.5" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">0</text>
+    <text x="132.0" y="331.5" font-size="18" text-anchor="middle">initial value</text>
+    <rect x="413" y="269" width="134" height="79" rx="13" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+    <text x="480.0" y="303.5" font-size="22" fill="#e3b341" text-anchor="middle" font-weight="700">1</text>
+    <text x="480.0" y="331.5" font-size="18" text-anchor="middle">after A</text>
+    <rect x="762" y="269" width="134" height="79" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="829.0" y="303.5" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">2</text>
+    <text x="829.0" y="331.5" font-size="18" text-anchor="middle">after B</text>
+    <path d="M199 308L405 308" fill="none" stroke="#e3b341" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <path d="M547 308L754 308" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-2)"/>
+    <text x="305" y="255" font-size="22" fill="#e3b341" text-anchor="middle" font-weight="700">Thread A</text>
+    <text x="650" y="255" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">Thread B</text>
+    <text x="305" y="292" font-size="20" fill="#e3b341" text-anchor="middle" class="mono">atomic +1</text>
+    <text x="650" y="292" font-size="20" fill="#3fb950" text-anchor="middle" class="mono">atomic +1</text>
+    <text x="480" y="438" font-size="23" fill="#a9b6c2" text-anchor="middle">Each arrow is one indivisible update.</text>
+  </g>
+</svg>

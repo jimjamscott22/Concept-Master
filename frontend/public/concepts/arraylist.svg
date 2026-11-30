@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">ArrayList</title>
+  <desc id="desc">A Java ArrayList with four items fills its backing array. Appending a fifth item allocates a larger array, copies A through D into the same indices, and writes E after them.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <g fill="#e6edf3">
+    <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+    <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="64" y="99" font-size="36" font-weight="700">ArrayList</text>
+    <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="222" font-size="24" font-weight="700">Before append</text>
+    <text x="64" y="253" font-size="19" fill="#a9b6c2">size 4 · capacity 4</text>
+    <text x="375" y="187" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">0</text>
+    <rect x="343" y="198" width="64" height="64" rx="9" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="375" y="239" font-size="25" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">A</text>
+    <text x="459" y="187" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">1</text>
+    <rect x="427" y="198" width="64" height="64" rx="9" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="459" y="239" font-size="25" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">B</text>
+    <text x="543" y="187" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">2</text>
+    <rect x="511" y="198" width="64" height="64" rx="9" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="543" y="239" font-size="25" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">C</text>
+    <text x="627" y="187" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">3</text>
+    <rect x="595" y="198" width="64" height="64" rx="9" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="627" y="239" font-size="25" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">D</text>
+    <text x="64" y="386" font-size="24" font-weight="700">After append</text>
+    <text x="64" y="417" font-size="19" fill="#a9b6c2">size 5 · capacity 6</text>
+    <text x="375" y="351" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">0</text>
+    <rect x="343" y="362" width="64" height="64" rx="9" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="375" y="403" font-size="25" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">A</text>
+    <text x="459" y="351" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">1</text>
+    <rect x="427" y="362" width="64" height="64" rx="9" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="459" y="403" font-size="25" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">B</text>
+    <text x="543" y="351" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">2</text>
+    <rect x="511" y="362" width="64" height="64" rx="9" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="543" y="403" font-size="25" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">C</text>
+    <text x="627" y="351" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">3</text>
+    <rect x="595" y="362" width="64" height="64" rx="9" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="627" y="403" font-size="25" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">D</text>
+    <text x="711" y="351" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">4</text>
+    <rect x="679" y="362" width="64" height="64" rx="9" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="711" y="403" font-size="25" fill="#3fb950" text-anchor="middle" class="mono" font-weight="700">E</text>
+    <text x="795" y="351" font-size="17" fill="#a9b6c2" text-anchor="middle" class="mono">5</text>
+    <rect x="763" y="362" width="64" height="64" rx="9" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="795" y="403" font-size="25" fill="#a9b6c2" text-anchor="middle" class="mono" font-weight="700">·</text>
+    <path d="M375 265L375 326" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <path d="M459 265L459 326" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <path d="M543 265L543 326" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <path d="M627 265L627 326" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <text x="645" y="304" font-size="21" fill="#58a6ff">copy into a larger array</text>
+    <text x="64" y="469" font-size="19" fill="#a9b6c2">Capacity values illustrate one possible resize.</text>
+  </g>
+</svg>

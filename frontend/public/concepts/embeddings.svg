@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Embeddings</title>
+  <desc id="desc">An embedding model maps a search query and two documents to numeric vectors. A two-dimensional illustration places the query “Reset my password” close to “Change your login password” and farther from “Parcel tracking.”</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+  </defs>
+  <g fill="#e6edf3">
+    <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+    <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="64" y="99" font-size="36" font-weight="700">Embeddings</text>
+    <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="63" y="164" width="282" height="70" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="204.0" y="194.0" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Text</text>
+    <text x="204.0" y="222.0" font-size="18" text-anchor="middle">Reset my password</text>
+    <rect x="63" y="268" width="282" height="70" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="204.0" y="311.0" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Embedding model</text>
+    <rect x="63" y="372" width="282" height="70" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="204.0" y="402.0" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Query vector</text>
+    <text x="204.0" y="430.0" font-size="18" text-anchor="middle">[0.71, 0.66, …]</text>
+    <path d="M204 237L204 261" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <path d="M204 341L204 365" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <path d="M345 407L400 407" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <rect x="407" y="153" width="489" height="309" rx="13" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <text x="429" y="187" font-size="24" font-weight="700">Compare vectors</text>
+    <text x="429" y="213" font-size="18" fill="#a9b6c2">Illustrative 2D projection</text>
+    <path d="M465 234V413H862" fill="none" stroke="#a9b6c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M567 327L628 286" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+    <circle cx="567" cy="327" r="16" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="567" y="334" font-size="20" fill="#58a6ff" text-anchor="middle" class="mono" font-weight="700">Q</text>
+    <circle cx="628" cy="286" r="16" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="628" y="293" font-size="20" fill="#3fb950" text-anchor="middle" class="mono" font-weight="700">A</text>
+    <circle cx="701" cy="365" r="16" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+    <text x="701" y="372" font-size="20" fill="#e3b341" text-anchor="middle" class="mono" font-weight="700">B</text>
+    <text x="477" y="363" font-size="18" fill="#58a6ff">Reset my password</text>
+    <text x="628" y="253" font-size="18" fill="#3fb950" text-anchor="middle">Change your login password</text>
+    <text x="727" y="372" font-size="18" fill="#e3b341">Parcel tracking</text>
+    <text x="650" y="445" font-size="20" fill="#3fb950" text-anchor="middle">A is the closer match</text>
+  </g>
+</svg>

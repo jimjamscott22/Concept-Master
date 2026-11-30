@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">UNION</title>
+  <desc id="desc">One query returns Ada and Bo, and another returns Bo and Cy. UNION returns Ada, Bo, and Cy once each. UNION ALL returns both occurrences of Bo.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+    <marker id="arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e3b341"/></marker>
+  </defs>
+  <g fill="#e6edf3">
+    <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+    <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+    <text x="64" y="99" font-size="36" font-weight="700">UNION</text>
+    <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="100" y="158" width="285" height="84" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="242.5" y="195.0" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Query A</text>
+    <text x="242.5" y="223.0" font-size="18" text-anchor="middle">Ada  ·  Bo</text>
+    <rect x="575" y="158" width="285" height="84" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="717.5" y="195.0" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Query B</text>
+    <text x="717.5" y="223.0" font-size="18" text-anchor="middle">Bo  ·  Cy</text>
+    <path d="M242 242V273H480M718 242V273H480" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M480 273V300H242V327" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-1)"/>
+    <path d="M480 300H718V327" fill="none" stroke="#e3b341" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-2)"/>
+    <rect x="100" y="335" width="285" height="100" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="242.5" y="380.0" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">UNION</text>
+    <text x="242.5" y="408.0" font-size="18" text-anchor="middle">Ada  ·  Bo  ·  Cy</text>
+    <rect x="575" y="335" width="285" height="100" rx="13" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+    <text x="717.5" y="380.0" font-size="22" fill="#e3b341" text-anchor="middle" font-weight="700">UNION ALL</text>
+    <text x="717.5" y="408.0" font-size="18" text-anchor="middle">Ada  ·  Bo  ·  Bo  ·  Cy</text>
+    <text x="242" y="466" font-size="20" fill="#3fb950" text-anchor="middle">One copy of Bo</text>
+    <text x="718" y="466" font-size="20" fill="#e3b341" text-anchor="middle">Both copies of Bo</text>
+  </g>
+</svg>

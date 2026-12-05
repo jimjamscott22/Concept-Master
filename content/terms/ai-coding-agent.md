@@ -7,6 +7,8 @@ tags:
 - automation
 - tooling
 related:
+- agent-handoff
+- agent-harness
 - chain-of-thought
 - context-engineering
 - context-window

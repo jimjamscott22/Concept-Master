@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Worktree Isolation</title>
+  <desc id="desc">One Git repository supplies history to two checkouts. The developer uses the main checkout while the agent edits files on a feature branch in a separate worktree.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+  <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="64" y="99" font-size="36" fill="#e6edf3" font-weight="700">Worktree Isolation</text>
+  <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="319" y="152" width="322" height="84" rx="13" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+  <text x="480" y="189" font-size="22" fill="#e3b341" text-anchor="middle" font-weight="700">Shared Git repository</text>
+  <text x="480" y="216" font-size="18" fill="#e6edf3" text-anchor="middle">objects and refs</text>
+  <path d="M480 236V275H267V307" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M480 275H693V307" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="77" y="316" width="380" height="131" rx="15" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="267" y="350" font-size="23" fill="#58a6ff" text-anchor="middle" font-weight="700">Developer checkout</text>
+  <text x="267" y="386" font-size="19" fill="#e6edf3" text-anchor="middle" class="mono">main</text>
+  <text x="267" y="418" font-size="19" fill="#a9b6c2" text-anchor="middle">Own working files and index</text>
+  <rect x="503" y="316" width="380" height="131" rx="15" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="693" y="350" font-size="23" fill="#3fb950" text-anchor="middle" font-weight="700">Agent worktree</text>
+  <text x="693" y="386" font-size="19" fill="#e6edf3" text-anchor="middle" class="mono">feat/empty-search</text>
+  <text x="693" y="418" font-size="19" fill="#a9b6c2" text-anchor="middle">Own working files and index</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Harness</title>
+  <desc id="desc">A request enters the harness. It assembles context for the model, checks a proposed tool call, runs an allowed call, and feeds the result into the next model turn.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e3b341"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+  <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="64" y="99" font-size="36" fill="#e6edf3" font-weight="700">Agent Harness</text>
+  <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="164" width="212" height="85" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="170" y="201.5" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">User request</text>
+  <text x="170" y="228.5" font-size="18" fill="#e6edf3" text-anchor="middle">goal and constraints</text>
+  <rect x="333" y="160" width="290" height="285" rx="16" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="355" y="196" font-size="23" fill="#58a6ff" font-weight="700">Harness runtime</text>
+  <rect x="355" y="214" width="246" height="51" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="478" y="247.5" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Build model context</text>
+  <rect x="355" y="279" width="246" height="51" rx="13" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+  <text x="478" y="312.5" font-size="22" fill="#e3b341" text-anchor="middle" font-weight="700">Check tool request</text>
+  <rect x="355" y="344" width="246" height="75" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="478" y="376.5" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">Record result</text>
+  <text x="478" y="403.5" font-size="18" fill="#e6edf3" text-anchor="middle">update task state</text>
+  <rect x="683" y="168" width="212" height="91" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="789" y="208.5" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Language model</text>
+  <text x="789" y="235.5" font-size="18" fill="#e6edf3" text-anchor="middle">proposes next action</text>
+  <rect x="683" y="345" width="212" height="80" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="789" y="380" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">Repository tools</text>
+  <text x="789" y="407" font-size="18" fill="#e6edf3" text-anchor="middle">reads, edits, tests</text>
+  <path d="M276 207H304V239H326" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M623 218H675" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M789 259V284H631" fill="none" stroke="#e3b341" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-amber)"/>
+  <path d="M623 318H658V364H675" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <path d="M683 405H631" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <path d="M333 382H299V258H326" fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow-green)"/>
+  <text x="478" y="475" font-size="21" fill="#a9b6c2" text-anchor="middle">The recorded result informs the next model turn.</text>
+</svg>

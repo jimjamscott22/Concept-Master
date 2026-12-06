@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Handoff</title>
+  <desc id="desc">An outgoing session records the goal, branch, evidence, and next step. A receiving session checks those details against the checkout before resuming.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+  <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="64" y="99" font-size="36" fill="#e6edf3" font-weight="700">Agent Handoff</text>
+  <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="65" y="252" width="220" height="85" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="175" y="289.5" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Outgoing session</text>
+  <text x="175" y="316.5" font-size="18" fill="#e6edf3" text-anchor="middle">records state</text>
+  <rect x="325" y="159" width="308" height="271" rx="16" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+  <text x="349" y="201" font-size="25" fill="#e3b341" font-weight="700">Handoff note</text>
+  <text x="350" y="252" font-size="22" fill="#e6edf3">Goal and constraints</text>
+  <text x="350" y="295" font-size="22" fill="#e6edf3">Branch or revision</text>
+  <text x="350" y="338" font-size="22" fill="#e6edf3">Changes and evidence</text>
+  <text x="350" y="381" font-size="22" fill="#e6edf3">Next unfinished step</text>
+  <rect x="675" y="252" width="220" height="85" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="785" y="289.5" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">Receiving session</text>
+  <text x="785" y="316.5" font-size="18" fill="#e6edf3" text-anchor="middle">verifies and resumes</text>
+  <path d="M285 295L317 295" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M633 295L667 295" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+</svg>

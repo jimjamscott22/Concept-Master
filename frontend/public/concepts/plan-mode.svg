@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Plan Mode</title>
+  <desc id="desc">During planning, the agent reads the repository and outlines changes and checks. A review step leads to implementation, where the agent applies the plan.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+  <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="64" y="99" font-size="36" fill="#e6edf3" font-weight="700">Plan Mode</text>
+  <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="170" width="546" height="241" rx="16" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <rect x="678" y="170" width="218" height="241" rx="16" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="86" y="210" font-size="25" fill="#58a6ff" font-weight="700">Planning</text>
+  <text x="787" y="210" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">Implementation</text>
+  <rect x="85" y="261" width="214" height="84" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="192" y="298" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Inspect</text>
+  <text x="192" y="325" font-size="18" fill="#e6edf3" text-anchor="middle">files and behavior</text>
+  <rect x="382" y="261" width="214" height="84" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="489" y="298" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Propose</text>
+  <text x="489" y="325" font-size="18" fill="#e6edf3" text-anchor="middle">edits and checks</text>
+  <rect x="687" y="261" width="189" height="84" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="781.5" y="298" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">Apply</text>
+  <text x="781.5" y="325" font-size="18" fill="#e6edf3" text-anchor="middle">then verify</text>
+  <path d="M299 303L374 303" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M596 303L679 303" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <text x="642" y="277" font-size="17" fill="#e3b341" text-anchor="middle">review</text>
+  <text x="480" y="463" font-size="21" fill="#a9b6c2" text-anchor="middle">The plan records the goal, implementation steps, and checks.</text>
+</svg>

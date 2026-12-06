@@ -11,6 +11,7 @@ related:
 - human-in-the-loop
 - json
 - model-context-protocol
+- tool-permissions
 code_lang: json
 ---
 

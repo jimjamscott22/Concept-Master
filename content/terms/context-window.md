@@ -7,6 +7,7 @@ tags:
 - fundamentals
 related:
 - ai-coding-agent
+- context-compaction
 - context-engineering
 - system-prompt
 code_lang: text

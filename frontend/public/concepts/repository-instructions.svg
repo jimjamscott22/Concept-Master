@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Repository Instructions</title>
+  <desc id="desc">Repository guidance on test commands and local guidance on frontend conventions are combined with the current task before the agent edits a frontend file.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+  <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="64" y="99" font-size="36" fill="#e6edf3" font-weight="700">Repository Instructions</text>
+  <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="185" width="244" height="92" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="186" y="226" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Repository guidance</text>
+  <text x="186" y="253" font-size="18" fill="#e6edf3" text-anchor="middle">standard test commands</text>
+  <rect x="357" y="185" width="244" height="92" rx="13" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="479" y="226" font-size="22" fill="#58a6ff" text-anchor="middle" font-weight="700">Directory guidance</text>
+  <text x="479" y="253" font-size="18" fill="#e6edf3" text-anchor="middle">frontend conventions</text>
+  <rect x="650" y="185" width="244" height="92" rx="13" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+  <text x="772" y="226" font-size="22" fill="#e3b341" text-anchor="middle" font-weight="700">Current request</text>
+  <text x="772" y="253" font-size="18" fill="#e6edf3" text-anchor="middle">fix the search field</text>
+  <path d="M186 277V316H480M772 277V316H480" fill="none" stroke="#a9b6c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 277V361" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <rect x="312" y="370" width="336" height="85" rx="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="480" y="407.5" font-size="22" fill="#3fb950" text-anchor="middle" font-weight="700">Coding agent</text>
+  <text x="480" y="434.5" font-size="18" fill="#e6edf3" text-anchor="middle">applies the relevant guidance</text>
+  <text x="479" y="159" font-size="20" fill="#a9b6c2" text-anchor="middle">Example with directory-level instructions</text>
+</svg>

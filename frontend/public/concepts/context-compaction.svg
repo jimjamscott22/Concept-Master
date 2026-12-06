@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Context Compaction</title>
+  <desc id="desc">Long conversation history, file excerpts, and tool logs become a compact summary containing the goal, constraints, changes, evidence, and next step.</desc>
+  <defs>
+    <style>text{font-family:IBM Plex Sans,system-ui,sans-serif}.mono{font-family:JetBrains Mono,monospace}</style>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9b6c2"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" rx="28" fill="#0d1117"/>
+  <rect x="32" y="32" width="896" height="476" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="64" y="99" font-size="36" fill="#e6edf3" font-weight="700">Context Compaction</text>
+  <path d="M64 125L896 125" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="173" font-size="23" fill="#e6edf3" font-weight="700">Before compaction</text>
+  <rect x="64" y="188" width="270" height="54" rx="8" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+  <text x="199" y="223" font-size="20" fill="#58a6ff" text-anchor="middle">Conversation history</text>
+  <rect x="342" y="188" width="252" height="54" rx="8" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+  <text x="468" y="223" font-size="20" fill="#e3b341" text-anchor="middle">File excerpts</text>
+  <rect x="602" y="188" width="294" height="54" rx="8" fill="#0d1117" stroke="#a9b6c2" stroke-width="2"/>
+  <text x="749" y="223" font-size="20" fill="#a9b6c2" text-anchor="middle">Tool logs</text>
+  <path d="M482 251L482 282" fill="none" stroke="#a9b6c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
+  <text x="64" y="303" font-size="23" fill="#e6edf3" font-weight="700">After compaction</text>
+  <rect x="64" y="321" width="832" height="54" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <rect x="64" y="321" width="317" height="54" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="222" y="355" font-size="20" fill="#3fb950" text-anchor="middle" font-weight="700">Working summary</text>
+  <text x="639" y="355" font-size="20" fill="#a9b6c2" text-anchor="middle">Room for the next turns</text>
+  <rect x="64" y="403" width="832" height="57" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <text x="480" y="438" font-size="21" fill="#e6edf3" text-anchor="middle">Goal  ·  Constraints  ·  Changes  ·  Evidence  ·  Next step</text>
+</svg>

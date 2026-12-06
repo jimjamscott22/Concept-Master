@@ -7,6 +7,7 @@ tags:
 - tooling
 related:
 - ai-coding-agent
+- context-compaction
 - context-window
 - embeddings
 - prompt-engineering

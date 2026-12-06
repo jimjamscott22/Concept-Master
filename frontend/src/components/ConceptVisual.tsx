@@ -24,6 +24,16 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram showing a client calling an adapter that translates requests for a legacy API.",
     caption: "Visual: an adapter changes the interface while preserving the wrapped object's behavior.",
   },
+  "agent-handoff": {
+    src: "/concepts/agent-handoff.svg",
+    alt: "An outgoing session records the goal, branch, evidence, and next step. A receiving session checks those details against the checkout before resuming.",
+    caption: "Visual: A handoff gives the next session enough evidence to verify state and continue.",
+  },
+  "agent-harness": {
+    src: "/concepts/agent-harness.svg",
+    alt: "A request enters the harness. It assembles context for the model, checks a proposed tool call, runs an allowed call, and feeds the result into the next model turn.",
+    caption: "Visual: The harness manages context, tool execution, and task state around each model call.",
+  },
   "ai-coding-agent": {
     src: "/concepts/ai-coding-agent.svg",
     alt: "Diagram of the agentic loop: read the codebase, plan steps, call a tool to act, observe the result, and repeat until the goal is met.",
@@ -109,6 +119,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram showing an inner function retaining access to an outer variable.",
     caption: "Visual: returned inner functions can still use variables captured from outer scope.",
   },
+  "coding-agent-evals": {
+    src: "/concepts/coding-agent-evals.svg",
+    alt: "A task prompt, fixed repository snapshot, and acceptance checks define an evaluation. The agent produces a patch, which is scored for test results and unrelated changes.",
+    caption: "Visual: A coding agent eval uses a repeatable task and explicit checks to measure the result.",
+  },
   "composition-vs-inheritance": {
     src: "/concepts/composition-vs-inheritance.svg",
     alt: "Dog extends Animal to inherit breathe. A retriever has a Fetcher and a Swimmer and calls those objects to fetch or swim.",
@@ -133,6 +148,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     src: "/concepts/content-security-policy.svg",
     alt: "Diagram showing a web page request checked by a Content Security Policy before trusted or blocked scripts load.",
     caption: "Visual: CSP restricts which sources a browser may load or execute.",
+  },
+  "context-compaction": {
+    src: "/concepts/context-compaction.svg",
+    alt: "Long conversation history, file excerpts, and tool logs become a compact summary containing the goal, constraints, changes, evidence, and next step.",
+    caption: "Visual: Compaction frees space for new work by condensing earlier context into a smaller working summary.",
   },
   "context-manager": {
     src: "/concepts/context-manager.svg",
@@ -494,6 +514,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram showing a virtual page access trapping into the kernel page-fault handler, which routes to a minor fault, major fault, or SIGSEGV.",
     caption: "Visual: touching an absent page traps to the kernel, which fixes it up — or kills you.",
   },
+  "plan-mode": {
+    src: "/concepts/plan-mode.svg",
+    alt: "During planning, the agent reads the repository and outlines changes and checks. A review step leads to implementation, where the agent applies the plan.",
+    caption: "Visual: Plan mode makes the intended changes and checks reviewable before implementation starts.",
+  },
   pointer: {
     src: "/concepts/pointer.svg",
     alt: "Diagram showing a pointer variable storing a memory address that points to another variable's location.",
@@ -553,6 +578,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     src: "/concepts/reference-counting.svg",
     alt: "Names a and b initially refer to one object, so its count is two. Deleting b drops the count to one. Deleting a drops it to zero, so the object is reclaimed.",
     caption: "Visual: A reference-counted object can be reclaimed when its last strong reference is removed.",
+  },
+  "repository-instructions": {
+    src: "/concepts/repository-instructions.svg",
+    alt: "Repository guidance on test commands and local guidance on frontend conventions are combined with the current task before the agent edits a frontend file.",
+    caption: "Visual: Repository instructions supply durable project conventions and verification commands for the current task.",
   },
   "retrieval-augmented-generation": {
     src: "/concepts/retrieval-augmented-generation.svg",
@@ -649,6 +679,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     alt: "Diagram showing a TLS handshake, certificate verification, and encrypted session.",
     caption: "Visual: TLS secures traffic through identity checks and encryption.",
   },
+  "tool-permissions": {
+    src: "/concepts/tool-permissions.svg",
+    alt: "A proposed tool call reaches a policy check. The check can allow it, require approval, or deny it. Only an allowed or approved request continues to execution within sandbox limits.",
+    caption: "Visual: The permission policy decides whether a particular tool request may proceed.",
+  },
   "tool-use": {
     src: "/concepts/tool-use.svg",
     alt: "Diagram showing the model requesting a tool call with structured arguments, the application executing it, and the result being returned to the model.",
@@ -693,6 +728,11 @@ const conceptVisuals: Record<string, ConceptVisualMeta> = {
     src: "/concepts/websocket.svg",
     alt: "Diagram showing a persistent two-way WebSocket connection between client and server.",
     caption: "Visual: WebSockets enable long-lived bidirectional real-time communication.",
+  },
+  "worktree-isolation": {
+    src: "/concepts/worktree-isolation.svg",
+    alt: "One Git repository supplies history to two checkouts. The developer uses the main checkout while the agent edits files on a feature branch in a separate worktree.",
+    caption: "Visual: An agent worktree has its own working files and index while sharing Git history.",
   },
   yagni: {
     src: "/concepts/yagni.svg",

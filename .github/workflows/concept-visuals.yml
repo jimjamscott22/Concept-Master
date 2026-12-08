@@ -1,0 +1,55 @@
+name: Concept visuals
+
+# Validates the ConceptVisual registry against SVG assets, term files, and
+# article embeds. Runs only when one of those inputs (or the checker) changes.
+on:
+  pull_request:
+    paths:
+      - "frontend/src/components/ConceptVisual.tsx"
+      - "frontend/public/concepts/**"
+      - "content/terms/**"
+      - "content/articles/**"
+      - "scripts/check_concept_visuals.py"
+      - "tests/test_check_concept_visuals.py"
+      - ".github/workflows/concept-visuals.yml"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/src/components/ConceptVisual.tsx"
+      - "frontend/public/concepts/**"
+      - "content/terms/**"
+      - "content/articles/**"
+      - "scripts/check_concept_visuals.py"
+      - "tests/test_check_concept_visuals.py"
+      - ".github/workflows/concept-visuals.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: concept-visuals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # The checker uses only the standard library; pytest is needed for its tests.
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      # --noconftest skips tests/conftest.py, which imports the FastAPI app and
+      # would otherwise require the full backend dependency set.
+      - name: Test the checker
+        run: python -m pytest --noconftest -q tests/test_check_concept_visuals.py
+
+      - name: Validate the registry
+        run: python scripts/check_concept_visuals.py --list-missing

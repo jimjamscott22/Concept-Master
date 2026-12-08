@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .database import create_pool
-from .routers import articles, categories, tags, terms, stats, review
+from .routers import articles, categories, chat, tags, terms, stats, review
 from .sync_articles import sync_articles
 from .sync_content import DEFAULT_CONTENT_ROOT, sync_content
 
@@ -46,3 +46,4 @@ app.include_router(terms.router,      prefix="/api/terms",      tags=["terms"])
 app.include_router(stats.router,      prefix="/api/stats",      tags=["stats"])
 app.include_router(review.router,     prefix="/api/review",     tags=["review"])
 app.include_router(articles.router,   prefix="/api/articles",   tags=["articles"])
+app.include_router(chat.router,       prefix="/api/chat",       tags=["chat"])

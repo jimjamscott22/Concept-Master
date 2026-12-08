@@ -2,11 +2,12 @@ import type React from "react"
 
 interface LayoutProps {
   sidebar: React.ReactNode
+  hideSidebarOnMobile?: boolean
   header?: React.ReactNode
   children: React.ReactNode
 }
 
-export function Layout({ sidebar, header, children }: LayoutProps) {
+export function Layout({ sidebar, header, children, hideSidebarOnMobile }: LayoutProps) {
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-bg">
       <header className="relative flex-shrink-0 h-14 flex items-center gap-[22px] px-[18px]
@@ -20,7 +21,7 @@ export function Layout({ sidebar, header, children }: LayoutProps) {
 
       <div className="relative flex flex-1 overflow-hidden">
         {sidebar && (
-          <aside className="relative flex-shrink-0 w-64 border-r border-line bg-bg2 overflow-y-auto">
+          <aside className={`relative flex-shrink-0 w-64 border-r border-line bg-bg2 overflow-y-auto ${hideSidebarOnMobile ? "hidden md:block" : ""}`}>
             {sidebar}
           </aside>
         )}

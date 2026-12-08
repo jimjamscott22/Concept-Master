@@ -161,11 +161,8 @@ def validate(root: Path) -> Report:
             if not match:
                 report.errors.append(f"{where}: src {src!r} is not /concepts/<slug>.svg")
             else:
-                svg_path = concepts_dir / match.group("file")
                 referenced.add(match.group("file"))
-                if svg_path.is_file():
-                    check_svg(svg_path, report)
-                else:
+                if not (concepts_dir / match.group("file")).is_file():
                     report.errors.append(f"{where}: src {src} has no file in {CONCEPTS_DIR.as_posix()}")
 
         alt = (entry.fields.get("alt") or "").strip()
@@ -195,8 +192,10 @@ def validate(root: Path) -> Report:
                         f"{article.relative_to(root).as_posix()}:{lineno}: embeds /concepts/{name}, which does not exist"
                     )
 
+    # Check every asset once, however it is referenced (registry, article, or not at all).
     if concepts_dir.is_dir():
         for svg in sorted(concepts_dir.glob("*.svg")):
+            check_svg(svg, report)
             if svg.name not in referenced:
                 report.warnings.append(f"{svg.relative_to(root).as_posix()}: not referenced by the registry or any article")
 

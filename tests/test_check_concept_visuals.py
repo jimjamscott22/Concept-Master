@@ -140,6 +140,14 @@ def test_article_embeds_count_as_references(tmp_path: Path) -> None:
     assert any("guide.md:7" in e and "missing.svg" in e for e in report.errors)
 
 
+def test_article_only_svg_is_validated(tmp_path: Path) -> None:
+    root = make_repo(tmp_path, [], {"guide.svg": "<svg><g></svg>"}, {})
+    articles = tmp_path / checker.ARTICLES_DIR
+    articles.mkdir(parents=True)
+    (articles / "guide.md").write_text("![A guide](/concepts/guide.svg)\n", encoding="utf-8")
+    assert any("guide.svg" in e and "not well-formed SVG" in e for e in checker.validate(root).errors)
+
+
 def test_strict_mode_fails_on_warnings(tmp_path: Path) -> None:
     root = make_repo(
         tmp_path, [entry("stack", "/concepts/stack.svg")], {"stack.svg": GOOD_SVG, "orphan.svg": GOOD_SVG}, {"stack": "Stack"}

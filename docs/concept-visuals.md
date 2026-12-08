@@ -47,10 +47,23 @@ Each visual needs one registry entry:
 - Avoid tiny labels, dense charts, decorative effects, external images, and embedded scripts.
 - Include `<title>` and `<desc>` in the SVG for accessibility.
 
+## Validate the Registry
+
+After adding or editing a visual, run the checker from the repo root:
+
+```bash
+uv run python scripts/check_concept_visuals.py
+```
+
+It exits non-zero on errors: a registry line it cannot parse, a duplicate key, a missing or misnamed `src` file, malformed SVG, weak `alt` text (missing, under 30 characters, or only the term name), a key with no `content/terms/<key>.md`, or an article that embeds a `/concepts/*.svg` that does not exist.
+
+It also warns about SVGs that neither the registry nor an article references, a `viewBox` other than `0 0 960 540`, and entries without a caption. Add `--strict` to fail on warnings, and `--list-missing` to print terms that have no visual yet. `tests/test_check_concept_visuals.py` runs the same check against the real registry, so `uv run pytest` catches these mistakes too.
+
 ## Checklist
 
 - SVG exists at `frontend/public/concepts/<slug>.svg`.
 - Registry entry exists in `ConceptVisual.tsx`.
+- `uv run python scripts/check_concept_visuals.py` reports no errors.
 - Term card shows the visual badge.
 - Term detail shows the visual panel.
 - Diagram opens cleanly in the zoom modal.

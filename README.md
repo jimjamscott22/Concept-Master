@@ -228,6 +228,7 @@ The glossary now includes a diagram system for concept entries in the detail vie
 - `Alt+1`, `Alt+2`, and `Alt+3` jump between definition, code example, and visual sections when available
 - SVG was chosen so diagrams stay sharp, load quickly, and remain easy to maintain in-repo
 - Use `scripts/new_concept_visual.py` and `docs/concept-visuals.md` to create future diagrams consistently
+- Run `uv run python scripts/check_concept_visuals.py` to check that every registry entry has its SVG, useful alt text, and a matching term (`--list-missing` lists terms without a visual)
 
 ---
 
@@ -247,8 +248,7 @@ activated automatically.
 
 Suggested future improvements:
 
-- Add more concept diagrams for glossary terms that do not have visuals yet
-- Consider a lightweight validation script that checks every registry entry has a matching SVG asset and useful alt text
+- Add more concept diagrams for glossary terms that do not have visuals yet (57 of 203 at last check; see `scripts/check_concept_visuals.py --list-missing`)
 
 ---
 

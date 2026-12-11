@@ -262,16 +262,18 @@ export function TermChat({ term, providers, codeTab, panelId, onClose, onStaleTe
   }
 
   function openSaved(record: SavedChat) {
-    const current = conversations.get(sessionKey(slug, record.provider))
+    const key = sessionKey(slug, record.provider)
+    const current = conversations.get(key)
     if (current?.saved?.revision !== record.revision && current &&
         (current.draft.trim() || current.turns.length > (current.saved?.exchanges.length ?? 0)) &&
         !window.confirm("Open this saved chat and replace the unsaved work for this provider?")) return
     stop()
+    const latest = conversations.get(key)
     setPending(null)
     setStatus("")
     setStorageMessage("")
     followLatest.current = true
-    select(record.provider, current?.saved?.revision === record.revision ? current : {
+    select(record.provider, latest?.saved?.revision === record.revision ? latest : {
       ...blank(), saved: record,
       turns: record.exchanges.map(exchange => ({ ...exchange, status: "complete", includeCode: false })),
     })

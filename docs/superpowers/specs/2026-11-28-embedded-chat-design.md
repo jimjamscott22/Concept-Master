@@ -14,6 +14,8 @@ Version 1 is for a local or private Concept Master installation. The person runn
 
 **Follow up.** Keep the transcript and draft in memory, keyed by term slug and provider, for the current app session. Reopening the panel restores that conversation. **New chat** clears the active conversation and draft. Changing terms closes the panel and ends any active request. Switching providers opens that provider’s conversation. On a provider error, keep the submitted question available for retry.
 
+**Save for later.** After a completed reply, **Save chat** stores the conversation’s completed exchanges in this browser profile. Each term has a **Saved chats** list showing the chat title and provider, with actions to reopen, rename, and delete a saved chat. Continuing a saved chat keeps new exchanges in memory until the learner chooses **Save changes**. **New chat** leaves saved copies available in the list.
+
 ## Visual and responsive design
 
 Give the panel the feel of an annotation beside a reference. Keep the glossary’s reading column and use a single accent edge where the panel meets it. Left-align answer prose and code. Set answer prose in the app’s current reading type, Source Serif 4 in hybrid mode and JetBrains Mono in mono mode. Use JetBrains Mono for code and compact controls.
@@ -49,7 +51,7 @@ Before the first Gemini send in a session, show **Send to Google Gemini** with t
 
 Enable Gemini only where the deployment meets Google’s audience and use terms. The Google terms restrict apps directed toward or likely to be accessed by people under 18 and describe different data handling by service tier and region. The learner-facing notice should link to those terms, name what leaves the app, and advise users to keep sensitive material out of cloud prompts. [Gemini API terms](https://aistudio.google.com/docs/terms)
 
-Keep credentials in the FastAPI environment. Store chats in browser memory and keep request logs to provider, outcome, timing, and a correlation ID. Exclude prompt text, transcripts, headers, and keys from routine logs. Render assistant answers as text or Markdown with raw HTML and remote images disabled. Code is displayed as a snippet. The tutor has a text-only interface.
+Keep credentials in the FastAPI environment. Keep working chats in memory and explicitly saved copies in browser storage for the app’s origin. Keep request logs to provider, outcome, timing, and a correlation ID. Exclude prompt text, transcripts, headers, and keys from routine logs. Render assistant answers as text or Markdown with raw HTML and remote images disabled. Code is displayed as a snippet. The tutor has a text-only interface.
 
 ## API and failure behavior
 
@@ -91,4 +93,4 @@ Allow one active request in the panel. **Stop**, closing the panel, switching pr
 
 - [ ] Stop, close, navigation, provider switching, and term deletion leave the correct transcript in view. Late chunks cannot appear in another term or provider’s conversation.
 
-- [ ] Reload clears session chats. The glossary remains usable when chat is disabled or the configured providers are unavailable.
+- [ ] Reload clears drafts and unsaved replies. Each term’s saved chats survive reload. Continuing one leaves its stored copy unchanged until Save changes. The glossary remains usable when chat is disabled or the configured providers are unavailable.

@@ -158,6 +158,26 @@ npm run dev
 
 Then open **[http://localhost:5173](http://localhost:5173)** in your browser. The Vite dev server automatically proxies all `/api` requests to the FastAPI backend.
 
+### Embedded glossary tutor
+
+Set `CHAT_ENABLED=true` in the repository root `.env`, configure at least one provider, and restart the backend. Open a glossary term and choose **Ask about this term**.
+
+For **Local**, start LM Studio or Ollama with a chat-capable model available. Set `CHAT_LOCAL_MODEL` to the runtime’s exact model identifier. Choose the matching `CHAT_LOCAL_BASE_URL` below. Set `CHAT_LOCAL_API_TOKEN` if the runtime requires authentication.
+
+| Backend location | LM Studio | Ollama |
+| --- | --- | --- |
+| Native, on the same machine | `http://127.0.0.1:1234/v1` | `http://127.0.0.1:11434/v1` |
+| Docker Desktop, runtime on the host | `http://host.docker.internal:1234/v1` | `http://host.docker.internal:11434/v1` |
+| Same Compose network | `http://lmstudio:1234/v1` | `http://ollama:11434/v1` |
+
+The Compose network examples assume services named `lmstudio` or `ollama`. For a host runtime on Docker Desktop, configure its listening address and firewall so the container can reach it. Compose publishes the frontend and API on `127.0.0.1` by default. If you override `APP_BIND_HOST`, protect **both** ports with private access controls. See the [LM Studio network binding guide](https://lmstudio.ai/docs/developer/core/server/serve-on-network) and [Docker Desktop networking guide](https://docs.docker.com/desktop/features/networking/).
+
+For **Google Gemini**, set `GEMINI_API_KEY` to a Google AI Studio key and `CHAT_GEMINI_MODEL` to a model available to your account. Keep both provider credentials in the backend environment. Use Gemini only in a deployment that meets Google’s audience, usage, and regional terms. Google receives the question, glossary context, any attached code, and recent completed exchanges from the active Gemini chat after confirmation. [Gemini API terms](https://aistudio.google.com/docs/terms)
+
+Set `CHAT_CONTEXT_TOKENS` to a budget within the configured models’ context windows and `CHAT_MAX_OUTPUT_TOKENS` to the reply budget. Defaults are 8,192 and 1,024. If you configure both providers, use a context budget that fits both. The app reserves output capacity and drops older exchanges when input exceeds the budget.
+
+Use **Save chat** to keep completed exchanges and **Save changes** to keep later replies. Each term’s **Saved chats** list shows the title and provider and lets you reopen, rename, or delete chats. Saved chats live in this browser profile under the app’s exact origin. A reload clears drafts, unsaved replies, and Gemini send confirmation. Clearing this site’s browser data also removes saved chats.
+
 ---
 
 ## Project Structure

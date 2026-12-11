@@ -39,6 +39,7 @@ export default function App() {
   const [favoritesOnly,    setFavoritesOnly]    = useState(false)
   const [selectedSlug,     setSelectedSlug]     = useState<string | null>(null)
   const [expandedTerm,     setExpandedTerm]     = useState<TermDetailType | null>(null)
+  const [termSelectionError, setTermSelectionError] = useState("")
   const [view,             setView]             = useState<View>("terms")
   const [editingSlug,      setEditingSlug]      = useState<string | null | "new">(null)
   const [showDetail,       setShowDetail]       = useState(false)
@@ -47,6 +48,7 @@ export default function App() {
   const [editingArticleSlug, setEditingArticleSlug] = useState<string | null | "new">(null)
   const [showArticleDetail, setShowArticleDetail] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
+  const termRequest = useRef(0)
 
   const { theme, setTheme, layout, setLayout, typeMode, setTypeMode } = useUiPrefs()
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -83,12 +85,32 @@ export default function App() {
   })
 
   const handleSelectTerm = useCallback(async (slug: string) => {
+    const request = ++termRequest.current
+    setTermSelectionError("")
     setSelectedSlug(slug)
-    const detail = await api.terms.get(slug)
-    setExpandedTerm(detail)
     setView("terms")
     setShowDetail(true)
+    try {
+      const detail = await api.terms.get(slug)
+      if (request === termRequest.current) setExpandedTerm(detail)
+    } catch {
+      if (request !== termRequest.current) return
+      setSelectedSlug(null)
+      setExpandedTerm(null)
+      setShowDetail(false)
+      setTermSelectionError("Could not load that term. Choose a glossary entry to continue.")
+    }
   }, [])
+
+  const handleStaleTerm = useCallback(() => {
+    termRequest.current++
+    setSelectedSlug(null)
+    setExpandedTerm(null)
+    setShowDetail(false)
+    setTermSelectionError("This term changed or was deleted. Choose a glossary entry to continue.")
+    refetch()
+    refetchTermSummaries()
+  }, [refetch, refetchTermSummaries])
 
   const handleSelectArticle = useCallback(async (slug: string) => {
     setSelectedArticleSlug(slug)
@@ -160,12 +182,14 @@ export default function App() {
       refetch()
       refetchTermSummaries()
       setExpandedTerm(updated)
+      setSelectedSlug(updated.slug)
     }
   }, [editingSlug, refetch, refetchTermSummaries, handleSelectTerm])
 
   const handleDelete = useCallback(async (slug: string) => {
     if (!confirm(`Delete "${slug}"?`)) return
     await api.terms.delete(slug)
+    termRequest.current++
     setSelectedSlug(null)
     setExpandedTerm(null)
     setShowDetail(false)
@@ -229,9 +253,10 @@ export default function App() {
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (view !== "terms") return
-      if (document.activeElement?.tagName === "INPUT" ||
-          document.activeElement?.tagName === "TEXTAREA") return
+      if (view !== "terms" || e.defaultPrevented) return
+      const focused = document.activeElement
+      if (focused instanceof HTMLElement && (focused.closest("[data-term-chat]") ||
+          focused.matches("input, textarea, select") || focused.isContentEditable)) return
 
       const currentIndex = terms.findIndex(t => t.slug === selectedSlug)
 
@@ -244,6 +269,7 @@ export default function App() {
         const prev = terms[currentIndex - 1]
         if (prev) handleSelectTerm(prev.slug)
       } else if (e.key === "Escape") {
+        termRequest.current++
         setSelectedSlug(null)
         setExpandedTerm(null)
         setShowDetail(false)
@@ -331,7 +357,7 @@ export default function App() {
 
   return (
     <>
-    <Layout sidebar={sidebar} header={headerNav}>
+    <Layout sidebar={sidebar} header={headerNav} hideSidebarOnMobile={view === "terms" && showDetail}>
       {view === "terms" && (
         <div className="flex h-full relative">
           {layout === "two" && (
@@ -370,15 +396,18 @@ export default function App() {
             </div>
           )}
 
-          <div className={`flex-1 overflow-y-auto ${showDetail || layout !== "three" ? "block" : "hidden md:block"}`}>
-            {expandedTerm ? (
+          {termSelectionError && <p role="status" className="absolute inset-x-3 bottom-4 z-10 rounded-md border border-line bg-bg2 p-3 text-sm text-fg2">{termSelectionError}</p>}
+          <div className={`term-detail-container min-w-0 flex-1 overflow-y-auto ${showDetail || layout !== "three" ? "block" : "hidden md:block"}`}>
+            {expandedTerm && expandedTerm.slug === selectedSlug ? (
               <TermDetail
+                key={expandedTerm.slug}
                 term={expandedTerm}
                 onEdit={() => { setEditingSlug(expandedTerm.slug); setView("form") }}
                 onDelete={() => handleDelete(expandedTerm.slug)}
                 onToggleFavorite={() => handleToggleFavorite(expandedTerm.slug)}
                 onSelectRelated={handleSelectTerm}
                 onBack={() => setShowDetail(false)}
+                onStaleTerm={handleStaleTerm}
               />
             ) : (
               <div className="flex items-center justify-center h-full text-fg3 text-sm">Select a term to view its definition</div>
